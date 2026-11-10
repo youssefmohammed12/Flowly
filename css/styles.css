@@ -775,7 +775,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transition: background-color .15s ease, color .15s ease;
 }
 .toggle-option[aria-pressed="true"] { background: #fff; color: var(--c-ink); box-shadow: var(--shadow-sm); }
-.save-badge { font-size: 11.5px; color: var(--c-positive); font-weight: 700; }
 
 .pricing-card { display: flex; flex-direction: column; position: relative; }
 .pricing-card.popular { border: 2px solid var(--c-primary); background: #FBFBFE; box-shadow: var(--shadow-md); transform: translateY(-10px); }
@@ -800,6 +799,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: var(--c-primary-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B5BD6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18.5 8'/%3E%3C/svg%3E") center/9px no-repeat;
 }
 .tier-note { text-align: center; font-size: 12.5px; color: var(--c-muted); margin: 10px 0 0; }
+.pricing-footnote { max-width: 680px; margin: 28px auto 0; color: var(--c-muted); font-size: 12.5px; line-height: 1.5; text-align: center; }
 
 /* ---------- 12. FAQ ---------- */
 .accordion-list { border-top: 1px solid var(--c-border); }
@@ -1070,16 +1070,27 @@ body.modal-open {
 .demo-board { display: flex; gap: 10px; }
 .demo-caption { font-size: 14px; color: var(--c-body); text-align: center; margin: 0 0 18px; }
 .demo-caption b { color: var(--c-ink); }
-.demo-chart { display: flex; align-items: stretch; gap: 14px; height: 208px; padding: 6px 6px 0; }
+.demo-chart { display: flex; align-items: stretch; gap: 10px; height: 220px; padding: 4px 6px; }
+.chart-axis {
+  flex: 0 0 34px; height: 160px; margin-top: 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: var(--c-muted); font-size: 10px; line-height: 1;
+}
+.demo-chart-bars { display: flex; flex: 1; min-width: 0; gap: 14px; }
 .demo-chart .dc {
-  flex: 1;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  gap: 8px;
+  flex: 1; min-width: 0;
+  display: grid; grid-template-rows: 14px 160px 24px; gap: 6px;
+  align-items: stretch;
+}
+.dc-value { color: var(--c-body); font-size: 11px; font-weight: 700; line-height: 14px; text-align: center; }
+.dc-track {
+  display: flex; align-items: flex-end; width: 100%; height: 100%;
+  border-bottom: 1px solid var(--c-border);
+  background: linear-gradient(to bottom, transparent calc(50% - .5px), var(--c-border) 50%, transparent calc(50% + .5px));
 }
 .demo-chart i {
-  display: block; width: 100%; height: var(--h, 50%);
-  border-radius: 6px 6px 2px 2px;
-  background: rgba(91, 91, 214, .3);
+  display: block; width: 100%; height: var(--h, 50%); min-height: 4px;
+  border-radius: 6px 6px 2px 2px; background: rgba(91, 91, 214, .3);
 }
 .demo-chart .dc.over i { background: rgba(232, 115, 74, .55); }
 .demo-chart-note { font-size: 13px; color: var(--c-body); margin: 12px 2px 0; display: flex; align-items: center; gap: 8px; }
@@ -1166,7 +1177,7 @@ body.modal-open {
 /* ---------- 15. Reveal + product animations (subtle, one-shot) ---------- */
 /* Section reveal: heading first, visuals/cards stagger 0 / 120 / 240ms. */
 .reveal { opacity: 1; transform: none; }
-.js-anim .reveal { opacity: 0; transform: translateY(22px); transition: opacity .45s ease, transform .45s ease; }
+.js-anim .reveal { opacity: 1; transform: translateY(12px); transition: transform .24s ease-out; }
 .reveal.visible, .js-anim .reveal.visible { opacity: 1; transform: none; }
 /* Predictable stagger for cards inside Bootstrap rows and .steps. */
 .row > [class*="col-"]:nth-child(2) .reveal, .steps > .step:nth-of-type(3) { transition-delay: .12s; }
@@ -1321,6 +1332,22 @@ body.modal-open {
   .form-grid { grid-template-columns: 1fr; }
   .demo-stage { min-height: 0; padding: 10px; }
   .demo-board { gap: 6px; }
-  .demo-chart { height: 160px; gap: 8px; }
+  .demo-chart { height: 190px; gap: 8px; }
+  .chart-axis { height: 130px; }
+  .demo-chart .dc { grid-template-rows: 14px 130px 24px; }
+  .demo-chart-bars { gap: 8px; }
   .demo-caption { font-size: 13.5px; }
+}
+
+
+/* Narrow phones: preserve readable demo-board columns with horizontal scrolling. */
+@media (max-width: 575.98px) {
+  .demo-board {
+    gap: 10px; overflow-x: auto; padding-bottom: 8px;
+    overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+  .demo-board .dash-col { flex: 0 0 220px; min-width: 220px; scroll-snap-align: start; }
+  .demo-board .task-name { overflow-wrap: normal; word-break: normal; }
+  .demo-board:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 3px; }
 }
